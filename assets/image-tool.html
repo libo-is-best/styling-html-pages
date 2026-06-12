@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TOOL_TITLE}}</title>
+  <style>
+    :root {
+      --bg: #0a0f1d;
+      --panel: #111827;
+      --panel2: #0f172a;
+      --bg-canvas: #0a0d12;
+      --topbar: #0d1424;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --text-bright: #d7e0ef;
+      --border: #223049;
+      --accent: #60a5fa;
+      --accent-strong: #4da3ff;
+      --accent-tint: #111d35;
+      --danger: #ff7676;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    button, input, select { font: inherit; }
+    .app { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; gap: 8px; align-items: center; padding: 10px 12px;
+      background: var(--topbar); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .toolbar .group {
+      display: flex; gap: 8px; align-items: center;
+      padding-right: 10px; border-right: 1px solid var(--border);
+    }
+    .toolbar .group:last-child { border-right: 0; }
+    button, select, input[type="number"] {
+      background: var(--panel2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; font-size: 13px;
+    }
+    button { cursor: pointer; }
+    button.active { background: var(--accent-strong); color: white; border-color: transparent; }
+    label.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    input[type="range"] { width: 100%; }
+
+    /* Main split */
+    .main { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+    .sidebar {
+      background: var(--panel2); border-right: 1px solid var(--border);
+      padding: 14px; overflow: auto;
+    }
+    .sidebar h3 { margin: 12px 0 8px; font-size: 14px; color: var(--text-bright); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 8px; align-items: center; margin-bottom: 8px;
+    }
+    .full { display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+    .help { font-size: 12px; line-height: 1.6; color: var(--muted); white-space: pre-line; }
+
+    /* Content area (canvas grid) */
+    .content {
+      min-width: 0; min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px; padding: 8px;
+      background: var(--bg-canvas);
+    }
+    .view {
+      position: relative; background: var(--bg-canvas);
+      border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; min-width: 0; min-height: 0;
+    }
+    .view header {
+      position: absolute; top: 8px; left: 8px; z-index: 5;
+      background: rgba(12, 15, 20, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px; padding: 6px 10px;
+      font-size: 12px; color: var(--text-bright);
+      backdrop-filter: blur(4px);
+    }
+    canvas {
+      width: 100%; height: 100%; display: block; cursor: crosshair;
+      background-image:
+        linear-gradient(45deg, #111 25%, transparent 25%),
+        linear-gradient(-45deg, #111 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #111 75%),
+        linear-gradient(-45deg, transparent 75%, #111 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+    }
+
+    /* Status bar */
+    .statusbar {
+      display: flex; gap: 8px; align-items: center; padding: 8px 12px;
+      background: var(--topbar); border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); flex-wrap: wrap;
+    }
+    .pill {
+      padding: 2px 8px; border-radius: 999px;
+      background: #283042; font-size: 12px; color: #d9e4f5;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="toolbar">
+    <div class="group">
+      <label class="inline">Input <input type="file" accept="image/*"></label>
+      <button id="fitBtn">Fit</button>
+      <button id="resetBtn">100%</button>
+    </div>
+    <div class="group">
+      <button class="active">{{TOOL_1}}</button>
+      <button>{{TOOL_2}}</button>
+      <button>{{TOOL_3}}</button>
+    </div>
+    <div class="group">
+      <button>Save</button>
+      <button>Export</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Parameters</h3>
+        <div class="row">
+          <span class="full">{{PARAM_1}}</span>
+          <input type="number" value="32" style="width:90px;">
+        </div>
+        <input type="range" min="1" max="100" value="32">
+      </div>
+
+      <div class="card">
+        <h3>Shortcuts</h3>
+        <div class="help">{{KEY_1}}: {{ACTION_1}}
+{{KEY_2}}: {{ACTION_2}}
+Ctrl+Z: Undo</div>
+      </div>
+
+      <div class="card">
+        <h3>Status</h3>
+        <div id="statusInfo" class="help">Ready.</div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="view"><header>Input A</header><canvas></canvas></div>
+      <div class="view"><header>Input B</header><canvas></canvas></div>
+      <div class="view"><header>Result</header><canvas></canvas></div>
+      <div class="view"><header>Preview</header><canvas></canvas></div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span>Ready.</span>
+    <span class="pill">Zoom: 100%</span>
+    <span class="pill">x: —, y: —</span>
+  </div>
+</div>
+
+<script>
+  // Wire up interactions here.
+  // Pattern: keyboard shortcuts, button.active toggles, canvas resize on window resize.
+</script>
+</body>
+</html>

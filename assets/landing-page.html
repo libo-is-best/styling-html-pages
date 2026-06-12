@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PRODUCT_NAME}} — {{TAGLINE}}</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-tint: #f8f7ff;
+    --bg-dark: #0b0b14;
+    --fg: #0b0b14;
+    --muted: #6b6f7d;
+    --border: #ececef;
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --accent-soft: #f3e8ff;
+    --accent-grad-1: #6d28d9;
+    --accent-grad-2: #ec4899;
+    --display: clamp(40px, 6vw, 76px);
+    --h2: clamp(28px, 4vw, 44px);
+    --body: 17px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    font-size: var(--body);
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  h1, h2 {
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0 0 24px;
+  }
+  h1 { font-size: var(--display); }
+  h2 { font-size: var(--h2); }
+  h3 { font-size: 22px; margin: 0 0 12px; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  a { color: inherit; text-decoration: none; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav .logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 15px; color: var(--muted); }
+  .nav-links a:hover { color: var(--fg); }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-grad-1), var(--accent-grad-2));
+    color: white;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px -8px var(--accent);
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--fg);
+    padding: 14.5px 28px;
+    border-radius: 999px;
+    color: var(--fg);
+    font-weight: 600;
+    display: inline-block;
+  }
+  .btn-nav {
+    background: var(--fg);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section {
+    padding: 96px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section.tinted { background: var(--bg-tint); max-width: none; }
+  .section.tinted > .inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .section.dark { background: var(--bg-dark); color: white; max-width: none; }
+  .section.dark p { color: rgba(255,255,255,0.7); }
+  .section.dark > .inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { padding: 96px 24px 120px; text-align: center; max-width: 1100px; margin: 0 auto; }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--accent-grad-1), var(--accent-grad-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 auto 40px; }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-media {
+    margin-top: 80px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--accent-grad-1), var(--accent-grad-2));
+    box-shadow: 0 40px 80px -24px rgba(109, 40, 217, 0.25);
+  }
+
+  /* Feature rows */
+  .feature-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    margin: 80px 0;
+  }
+  .feature-row:nth-child(even) .feature-text { order: 2; }
+  .feature-media {
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+    box-shadow: 0 32px 64px -16px rgba(0,0,0,0.1);
+  }
+  .link-arrow { color: var(--accent); font-weight: 600; }
+  .link-arrow:hover { color: var(--accent-hover); }
+  @media (max-width: 800px) {
+    .feature-row { grid-template-columns: 1fr; gap: 32px; }
+    .feature-row:nth-child(even) .feature-text { order: 0; }
+  }
+
+  /* Showcase grid */
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .showcase-item {
+    aspect-ratio: 4/5;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+    overflow: hidden;
+  }
+
+  /* Footer */
+  .footer { background: var(--bg-tint); padding: 64px 24px 32px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .link-cloud { margin-bottom: 40px; }
+  .link-cloud h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 16px; font-weight: 600; }
+  .link-cloud .links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .link-cloud .links a { font-size: 14px; color: var(--muted); }
+  .link-cloud .links a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">{{PRODUCT_NAME}}</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#blog">Blog</a>
+  </div>
+  <a href="#cta" class="btn-nav">Get started →</a>
+</nav>
+
+<section class="hero">
+  <h1>{{HERO_LINE_1}} <span class="accent">{{HERO_EMPHASIS}}</span> {{HERO_LINE_2}}</h1>
+  <p class="lead">{{HERO_SUBLINE}}</p>
+  <div class="cta-row">
+    <a href="#" class="btn-primary">{{PRIMARY_CTA}} →</a>
+    <a href="#" class="btn-ghost">{{SECONDARY_CTA}}</a>
+  </div>
+  <div class="hero-media"><!-- replace with <video>, <img>, or before/after slider --></div>
+</section>
+
+<section class="section" id="features">
+  <div class="feature-row">
+    <div class="feature-text">
+      <h2>{{FEATURE_1_TITLE}}</h2>
+      <p>{{FEATURE_1_BODY}}</p>
+      <a class="link-arrow" href="#">Try it →</a>
+    </div>
+    <div class="feature-media"></div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-text">
+      <h2>{{FEATURE_2_TITLE}}</h2>
+      <p>{{FEATURE_2_BODY}}</p>
+      <a class="link-arrow" href="#">Learn more →</a>
+    </div>
+    <div class="feature-media"></div>
+  </div>
+</section>
+
+<section class="section tinted" id="showcase">
+  <div class="inner">
+    <h2>{{SHOWCASE_TITLE}}</h2>
+    <p style="max-width: 640px;">{{SHOWCASE_BODY}}</p>
+    <div class="showcase">
+      <div class="showcase-item"></div>
+      <div class="showcase-item"></div>
+      <div class="showcase-item"></div>
+      <div class="showcase-item"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="cta">
+  <div class="inner" style="text-align: center;">
+    <h2 style="color: white;">{{FINAL_CTA_TITLE}}</h2>
+    <p style="font-size: 20px; max-width: 600px; margin: 0 auto 40px;">{{FINAL_CTA_BODY}}</p>
+    <a href="#" class="btn-primary">{{FINAL_CTA_BUTTON}} →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="link-cloud">
+      <h3>Photo tools</h3>
+      <div class="links">
+        <a href="#">{{TOOL_LINK_1}}</a>
+        <a href="#">{{TOOL_LINK_2}}</a>
+        <a href="#">{{TOOL_LINK_3}}</a>
+        <a href="#">{{TOOL_LINK_4}}</a>
+      </div>
+    </div>
+    <div class="link-cloud">
+      <h3>Video tools</h3>
+      <div class="links">
+        <a href="#">{{TOOL_LINK_5}}</a>
+        <a href="#">{{TOOL_LINK_6}}</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{YEAR}} {{PRODUCT_NAME}}. All rights reserved.</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
